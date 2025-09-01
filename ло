@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Форма для Бота</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f0f0f0; }
+        .container { background-color: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: inline-block; }
+        input { display: block; margin: 10px auto; padding: 10px; width: 250px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        .message { margin-top: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Заполните данные для сделки</h2>
+        <form id="nftForm">
+            <input type="text" id="data1" placeholder="Введите данные 1">
+            <input type="text" id="data2" placeholder="Введите данные 2">
+            <button type="submit">Отправить</button>
+        </form>
+        <div class="message" id="responseMessage"></div>
+    </div>
+
+    <script>
+        document.getElementById('nftForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const correctData1 = "your_secret_data_1"; // <-- Замените на ваши данные
+            const correctData2 = "your_secret_data_2"; // <-- Замените на ваши данные
+
+            const data1 = document.getElementById('data1').value;
+            const data2 = document.getElementById('data2').value;
+            const responseMessage = document.getElementById('responseMessage');
+
+            if (data1 === correctData1 && data2 === correctData2) {
+                responseMessage.style.color = 'green';
+                responseMessage.textContent = 'Успешно! Возвращаемся в бота...';
+                
+                // ВАЖНО: ЗАМЕНИТЕ 'your_bot_username' НА ИМЯ ПОЛЬЗОВАТЕЛЯ ВАШЕГО БОТА (БЕЗ @)
+                window.location.href = "tg://resolve?domain=your_bot_username&start=success";
+
+            } else {
+                responseMessage.style.color = 'red';
+                responseMessage.textContent = 'Неудача! Пожалуйста, проверьте данные.';
+            }
+        });
+    </script>
+</body>
+</html>
